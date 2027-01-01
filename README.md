@@ -202,6 +202,16 @@ python3 -m unittest benchmark/test_scorer.py
 
 ---
 
+## Memory Context Tools
+
+The `aps/` package adds read-only command-line tools for shared memory across agent sessions: freshness checks for handoffs and summaries that record `derived_from` hashes, reverse lookup with `aps impact`, a budgeted session context pack (`aps context`), and ledger deltas by cursor (`aps delta`). See [docs/MEMORY_CONTEXT.md](docs/MEMORY_CONTEXT.md). A synthetic demo vault is in `examples/synthetic-vault/`.
+
+```bash
+python -m aps check --vault examples/synthetic-vault
+python -m aps context --vault examples/synthetic-vault --project SYN-HOUSING-A --budget 1500
+python -m unittest discover -s tests
+```
+
 ## Known Limitations
 
 - **Windows-first.** The current command wrapper, backup scripts, and main workflows target Windows.

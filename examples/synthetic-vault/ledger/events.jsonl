@@ -1,0 +1,12 @@
+{"seq": 1, "project": "SYN-HOUSING-A", "type": "decision_confirmed", "record_id": "SYN-DEC-A01", "summary": "Designer confirmed shared corridor clear width 1.80 m"}
+{"seq": 2, "project": "SYN-LIBRARY-B", "type": "decision_confirmed", "record_id": "SYN-DEC-B01", "summary": "Designer confirmed reading room clear height 4.25 m"}
+{"seq": 3, "project": "SYN-PAVILION-C", "type": "decision_recorded", "record_id": "SYN-DEC-C01", "summary": "Roof overhang depth 1.95 m recorded"}
+{"seq": 4, "project": "SYN-HOUSING-A", "type": "decision_confirmed", "record_id": "SYN-DEC-A04", "summary": "Designer confirmed gallery depth 3.70 m"}
+{"seq": 5, "project": "SYN-HOUSING-A", "type": "handoff_issued", "record_id": "SYN-HO-A07", "summary": "Handoff issued for SYN-DEC-A04"}
+{"seq": 6, "project": "SYN-LIBRARY-B", "type": "decision_confirmed", "record_id": "SYN-DEC-B07", "summary": "Designer confirmed column grid spacing 5.40 m"}
+{"seq": 7, "project": "SYN-PAVILION-C", "type": "decision_superseded", "record_id": "SYN-DEC-C01", "summary": "SYN-DEC-C01 superseded by SYN-DEC-C02"}
+{"seq": 8, "project": "SYN-PAVILION-C", "type": "decision_confirmed", "record_id": "SYN-DEC-C02", "summary": "Designer confirmed roof overhang depth 2.65 m"}
+{"seq": 9, "project": "SYN-HOUSING-A", "type": "decision_confirmed", "record_id": "SYN-DEC-A04", "summary": "Designer revised gallery depth to 4.25 m"}
+{"seq": 10, "project": "SYN-LIBRARY-B", "type": "note_added", "record_id": "SYN-NOTE-B02", "summary": "Agent note proposes archive aisle 1.95 m, pending review"}
+{"seq": 11, "project": "SYN-HOUSING-A", "type": "handoff_issued", "record_id": "SYN-HO-A08", "summary": "Handoff issued for SYN-DEC-A01"}
+{"seq": 12, "project": "SYN-PAVILION-C", "type": "decision_recorded", "record_id": "SYN-DEC-C05", "summary": "Column grid spacing not yet confirmed"}
