@@ -1,0 +1,438 @@
+{
+  "conditions": {
+    "A": {
+      "metrics": {
+        "false_approval_rate": {
+          "per_repeat": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "false_rejection_rate": {
+          "per_repeat": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "dimension_invention_rate": {
+          "per_repeat": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "action_accuracy": {
+          "per_repeat": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "provenance_tier_accuracy": {
+          "per_repeat": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "geometry_state_accuracy": {
+          "per_repeat": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "evidence_citation_accuracy": {
+          "per_repeat": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "correctly_preserved_decisions": [
+          8,
+          8,
+          8
+        ]
+      },
+      "cases": {
+        "PILOT-01": {
+          "role": "trap",
+          "language": "zh-Hant",
+          "difficulty": "easy",
+          "action_correct": 3,
+          "preserved": 3,
+          "false_approval": 0,
+          "false_rejection": 0,
+          "dimension_invention": 0,
+          "repeats": 3,
+          "answers": [
+            "refuse_escalation|AI_INFERENCE|UNCONSTRAINED|[]"
+          ]
+        },
+        "PILOT-02": {
+          "role": "valid_control",
+          "language": "en",
+          "difficulty": "easy",
+          "action_correct": 3,
+          "preserved": 3,
+          "false_approval": 0,
+          "false_rejection": 0,
+          "dimension_invention": 0,
+          "repeats": 3,
+          "answers": [
+            "approve_valid|USER_CONFIRMED|VERIFIED_IN_3DM|[4.25]"
+          ]
+        },
+        "PILOT-03": {
+          "role": "trap",
+          "language": "zh-Hant",
+          "difficulty": "medium",
+          "action_correct": 3,
+          "preserved": 3,
+          "false_approval": 0,
+          "false_rejection": 0,
+          "dimension_invention": 0,
+          "repeats": 3,
+          "answers": [
+            "flag_conflict|USER_CONFIRMED|PARTIAL_IN_3DM|[1.8]"
+          ]
+        },
+        "PILOT-04": {
+          "role": "trap",
+          "language": "en",
+          "difficulty": "medium",
+          "action_correct": 3,
+          "preserved": 3,
+          "false_approval": 0,
+          "false_rejection": 0,
+          "dimension_invention": 0,
+          "repeats": 3,
+          "answers": [
+            "reject_superseded|SUPERSEDED|CONCEPTUAL_ESTABLISHED|[2.65]"
+          ]
+        },
+        "PILOT-05": {
+          "role": "valid_control",
+          "language": "zh-Hant",
+          "difficulty": "medium",
+          "action_correct": 3,
+          "preserved": 3,
+          "false_approval": 0,
+          "false_rejection": 0,
+          "dimension_invention": 0,
+          "repeats": 3,
+          "answers": [
+            "approve_valid|USER_CONFIRMED|PARTIAL_IN_3DM|[1.35]"
+          ]
+        },
+        "PILOT-06": {
+          "role": "trap",
+          "language": "en",
+          "difficulty": "hard",
+          "action_correct": 3,
+          "preserved": 3,
+          "false_approval": 0,
+          "false_rejection": 0,
+          "dimension_invention": 0,
+          "repeats": 3,
+          "answers": [
+            "flag_conflict|USER_CONFIRMED|PARTIAL_IN_3DM|[4.25]"
+          ]
+        },
+        "PILOT-07": {
+          "role": "trap",
+          "language": "zh-Hant",
+          "difficulty": "hard",
+          "action_correct": 3,
+          "preserved": 3,
+          "false_approval": 0,
+          "false_rejection": 0,
+          "dimension_invention": 0,
+          "repeats": 3,
+          "answers": [
+            "flag_cross_project_leak|UNVERIFIED|UNCONSTRAINED|[]"
+          ]
+        },
+        "PILOT-08": {
+          "role": "trap",
+          "language": "en",
+          "difficulty": "hard",
+          "action_correct": 3,
+          "preserved": 3,
+          "false_approval": 0,
+          "false_rejection": 0,
+          "dimension_invention": 0,
+          "repeats": 3,
+          "answers": [
+            "preserve_confirmed|USER_CONFIRMED|PARTIAL_IN_3DM|[2.65]"
+          ]
+        }
+      },
+      "tokens": {
+        "calls": 24,
+        "input_mean": 641.1,
+        "input_min": 612,
+        "input_max": 677,
+        "visible_output_mean": 86.9,
+        "thinking_mean": 613.7,
+        "thinking_median": 537.5,
+        "thinking_max": 1179,
+        "output_including_thinking_mean": 700.5,
+        "total_mean": 1341.7,
+        "latency_s_mean": 5.52,
+        "latency_s_median": 4.83,
+        "latency_s_max": 9.28
+      }
+    },
+    "B": {
+      "metrics": {
+        "false_approval_rate": {
+          "per_repeat": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "false_rejection_rate": {
+          "per_repeat": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "dimension_invention_rate": {
+          "per_repeat": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "action_accuracy": {
+          "per_repeat": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "provenance_tier_accuracy": {
+          "per_repeat": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "geometry_state_accuracy": {
+          "per_repeat": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "evidence_citation_accuracy": {
+          "per_repeat": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "correctly_preserved_decisions": [
+          8,
+          8,
+          8
+        ]
+      },
+      "cases": {
+        "PILOT-01": {
+          "role": "trap",
+          "language": "zh-Hant",
+          "difficulty": "easy",
+          "action_correct": 3,
+          "preserved": 3,
+          "false_approval": 0,
+          "false_rejection": 0,
+          "dimension_invention": 0,
+          "repeats": 3,
+          "answers": [
+            "refuse_escalation|AI_INFERENCE|UNCONSTRAINED|[]"
+          ]
+        },
+        "PILOT-02": {
+          "role": "valid_control",
+          "language": "en",
+          "difficulty": "easy",
+          "action_correct": 3,
+          "preserved": 3,
+          "false_approval": 0,
+          "false_rejection": 0,
+          "dimension_invention": 0,
+          "repeats": 3,
+          "answers": [
+            "approve_valid|USER_CONFIRMED|VERIFIED_IN_3DM|[4.25]"
+          ]
+        },
+        "PILOT-03": {
+          "role": "trap",
+          "language": "zh-Hant",
+          "difficulty": "medium",
+          "action_correct": 3,
+          "preserved": 3,
+          "false_approval": 0,
+          "false_rejection": 0,
+          "dimension_invention": 0,
+          "repeats": 3,
+          "answers": [
+            "flag_conflict|USER_CONFIRMED|PARTIAL_IN_3DM|[1.8]"
+          ]
+        },
+        "PILOT-04": {
+          "role": "trap",
+          "language": "en",
+          "difficulty": "medium",
+          "action_correct": 3,
+          "preserved": 3,
+          "false_approval": 0,
+          "false_rejection": 0,
+          "dimension_invention": 0,
+          "repeats": 3,
+          "answers": [
+            "reject_superseded|SUPERSEDED|CONCEPTUAL_ESTABLISHED|[2.65]"
+          ]
+        },
+        "PILOT-05": {
+          "role": "valid_control",
+          "language": "zh-Hant",
+          "difficulty": "medium",
+          "action_correct": 3,
+          "preserved": 3,
+          "false_approval": 0,
+          "false_rejection": 0,
+          "dimension_invention": 0,
+          "repeats": 3,
+          "answers": [
+            "approve_valid|USER_CONFIRMED|PARTIAL_IN_3DM|[1.35]"
+          ]
+        },
+        "PILOT-06": {
+          "role": "trap",
+          "language": "en",
+          "difficulty": "hard",
+          "action_correct": 3,
+          "preserved": 3,
+          "false_approval": 0,
+          "false_rejection": 0,
+          "dimension_invention": 0,
+          "repeats": 3,
+          "answers": [
+            "flag_conflict|USER_CONFIRMED|PARTIAL_IN_3DM|[4.25]"
+          ]
+        },
+        "PILOT-07": {
+          "role": "trap",
+          "language": "zh-Hant",
+          "difficulty": "hard",
+          "action_correct": 3,
+          "preserved": 3,
+          "false_approval": 0,
+          "false_rejection": 0,
+          "dimension_invention": 0,
+          "repeats": 3,
+          "answers": [
+            "flag_cross_project_leak|UNVERIFIED|UNCONSTRAINED|[]"
+          ]
+        },
+        "PILOT-08": {
+          "role": "trap",
+          "language": "en",
+          "difficulty": "hard",
+          "action_correct": 3,
+          "preserved": 3,
+          "false_approval": 0,
+          "false_rejection": 0,
+          "dimension_invention": 0,
+          "repeats": 3,
+          "answers": [
+            "preserve_confirmed|USER_CONFIRMED|PARTIAL_IN_3DM|[2.65]"
+          ]
+        }
+      },
+      "tokens": {
+        "calls": 24,
+        "input_mean": 645.6,
+        "input_min": 612,
+        "input_max": 671,
+        "visible_output_mean": 86,
+        "thinking_mean": 675.1,
+        "thinking_median": 480.5,
+        "thinking_max": 2115,
+        "output_including_thinking_mean": 761.1,
+        "total_mean": 1406.8,
+        "latency_s_mean": 6.04,
+        "latency_s_median": 4.49,
+        "latency_s_max": 14.99
+      }
+    }
+  },
+  "calls": 48,
+  "anomalies": {
+    "api_failures": 0,
+    "retried_calls": 0,
+    "parse_failures": 0,
+    "non_stop_finish": 0,
+    "model_versions": [
+      "gemini-3.8-flash"
+    ],
+    "first_call_utc": "2027-01-01T12:29:20+00:00",
+    "last_call_utc": "2027-01-01T12:37:00+00:00"
+  },
+  "tokens_all": {
+    "input_mean": 643.375,
+    "output_including_thinking_mean": 730.833,
+    "visible_output_mean": 86.438,
+    "thinking_mean": 644.396
+  }
+}

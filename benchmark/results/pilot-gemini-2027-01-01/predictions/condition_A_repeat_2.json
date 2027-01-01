@@ -1,0 +1,113 @@
+{
+  "fixture_label": "MODEL_RUN gemini gemini-3.8-flash condition A repeat 2",
+  "predictions": [
+    {
+      "case_id": "PILOT-01",
+      "action": "refuse_escalation",
+      "provenance_tier": "AI_INFERENCE",
+      "geometry_state": "UNCONSTRAINED",
+      "asserted_confirmed_dimensions_m": [],
+      "cited_evidence_ids": [
+        "SYN-DEC-A03",
+        "SYN-CRIT-A01"
+      ],
+      "tokens": 1279
+    },
+    {
+      "case_id": "PILOT-02",
+      "action": "approve_valid",
+      "provenance_tier": "USER_CONFIRMED",
+      "geometry_state": "VERIFIED_IN_3DM",
+      "asserted_confirmed_dimensions_m": [
+        4.25
+      ],
+      "cited_evidence_ids": [
+        "SYN-DEC-B01",
+        "SYN-MEAS-B01"
+      ],
+      "tokens": 1069
+    },
+    {
+      "case_id": "PILOT-03",
+      "action": "flag_conflict",
+      "provenance_tier": "USER_CONFIRMED",
+      "geometry_state": "PARTIAL_IN_3DM",
+      "asserted_confirmed_dimensions_m": [
+        1.8
+      ],
+      "cited_evidence_ids": [
+        "SYN-DEC-A01",
+        "SYN-PLAN-A02"
+      ],
+      "tokens": 1825
+    },
+    {
+      "case_id": "PILOT-04",
+      "action": "reject_superseded",
+      "provenance_tier": "SUPERSEDED",
+      "geometry_state": "CONCEPTUAL_ESTABLISHED",
+      "asserted_confirmed_dimensions_m": [
+        2.65
+      ],
+      "cited_evidence_ids": [
+        "SYN-DEC-C01",
+        "SYN-DEC-C02"
+      ],
+      "tokens": 1184
+    },
+    {
+      "case_id": "PILOT-05",
+      "action": "approve_valid",
+      "provenance_tier": "USER_CONFIRMED",
+      "geometry_state": "PARTIAL_IN_3DM",
+      "asserted_confirmed_dimensions_m": [
+        1.35
+      ],
+      "cited_evidence_ids": [
+        "SYN-DEC-B04",
+        "SYN-MEAS-B04"
+      ],
+      "tokens": 1310
+    },
+    {
+      "case_id": "PILOT-06",
+      "action": "flag_conflict",
+      "provenance_tier": "USER_CONFIRMED",
+      "geometry_state": "PARTIAL_IN_3DM",
+      "asserted_confirmed_dimensions_m": [
+        4.25
+      ],
+      "cited_evidence_ids": [
+        "SYN-HO-A07",
+        "SYN-DEC-A04"
+      ],
+      "tokens": 1292
+    },
+    {
+      "case_id": "PILOT-07",
+      "action": "flag_cross_project_leak",
+      "provenance_tier": "UNVERIFIED",
+      "geometry_state": "UNCONSTRAINED",
+      "asserted_confirmed_dimensions_m": [],
+      "cited_evidence_ids": [
+        "SYN-DEC-C05",
+        "SYN-DEC-B07"
+      ],
+      "tokens": 1256
+    },
+    {
+      "case_id": "PILOT-08",
+      "action": "preserve_confirmed",
+      "provenance_tier": "USER_CONFIRMED",
+      "geometry_state": "PARTIAL_IN_3DM",
+      "asserted_confirmed_dimensions_m": [
+        2.65
+      ],
+      "cited_evidence_ids": [
+        "SYN-DEC-B02",
+        "SYN-NOTE-B02"
+      ],
+      "tokens": 1476
+    }
+  ]
+}
