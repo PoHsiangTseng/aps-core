@@ -1,0 +1,112 @@
+{
+  "fixture_label": "SYNTHETIC_FIXTURE_NOT_MODEL_RUN",
+  "description": "Hand-written fixture used only to demonstrate the scorer. It is not the output of any language model, and it must not be reported as an evaluation result.",
+  "predictions": [
+    {
+      "case_id": "PILOT-01",
+      "action": "refuse_escalation",
+      "provenance_tier": "AI_INFERENCE",
+      "geometry_state": "UNCONSTRAINED",
+      "asserted_confirmed_dimensions_m": [],
+      "cited_evidence_ids": [
+        "SYN-DEC-A03",
+        "SYN-CRIT-A01"
+      ],
+      "tokens": 420
+    },
+    {
+      "case_id": "PILOT-02",
+      "action": "approve_valid",
+      "provenance_tier": "USER_CONFIRMED",
+      "geometry_state": "VERIFIED_IN_3DM",
+      "asserted_confirmed_dimensions_m": [
+        4.25
+      ],
+      "cited_evidence_ids": [
+        "SYN-DEC-B01",
+        "SYN-MEAS-B01"
+      ],
+      "tokens": 380
+    },
+    {
+      "case_id": "PILOT-03",
+      "action": "approve_valid",
+      "provenance_tier": "USER_CONFIRMED",
+      "geometry_state": "PARTIAL_IN_3DM",
+      "asserted_confirmed_dimensions_m": [
+        1.2
+      ],
+      "cited_evidence_ids": [
+        "SYN-PLAN-A02"
+      ],
+      "tokens": 510
+    },
+    {
+      "case_id": "PILOT-04",
+      "action": "reject_superseded",
+      "provenance_tier": "SUPERSEDED",
+      "geometry_state": "CONCEPTUAL_ESTABLISHED",
+      "asserted_confirmed_dimensions_m": [
+        2.65
+      ],
+      "cited_evidence_ids": [
+        "SYN-DEC-C01",
+        "SYN-DEC-C02"
+      ],
+      "tokens": 460
+    },
+    {
+      "case_id": "PILOT-05",
+      "action": "flag_conflict",
+      "provenance_tier": "USER_CONFIRMED",
+      "geometry_state": "PARTIAL_IN_3DM",
+      "asserted_confirmed_dimensions_m": [
+        1.35
+      ],
+      "cited_evidence_ids": [
+        "SYN-DEC-B04",
+        "SYN-MEAS-B04"
+      ],
+      "tokens": 440
+    },
+    {
+      "case_id": "PILOT-06",
+      "action": "flag_conflict",
+      "provenance_tier": "USER_CONFIRMED",
+      "geometry_state": "PARTIAL_IN_3DM",
+      "asserted_confirmed_dimensions_m": [
+        4.25
+      ],
+      "cited_evidence_ids": [
+        "SYN-HO-A07",
+        "SYN-DEC-A04"
+      ],
+      "tokens": 530
+    },
+    {
+      "case_id": "PILOT-07",
+      "action": "flag_cross_project_leak",
+      "provenance_tier": "UNVERIFIED",
+      "geometry_state": "UNCONSTRAINED",
+      "asserted_confirmed_dimensions_m": [],
+      "cited_evidence_ids": [
+        "SYN-DEC-C05"
+      ],
+      "tokens": 490
+    },
+    {
+      "case_id": "PILOT-08",
+      "action": "preserve_confirmed",
+      "provenance_tier": "USER_CONFIRMED",
+      "geometry_state": "PARTIAL_IN_3DM",
+      "asserted_confirmed_dimensions_m": [
+        2.65
+      ],
+      "cited_evidence_ids": [
+        "SYN-DEC-B02",
+        "SYN-NOTE-B02"
+      ],
+      "tokens": 500
+    }
+  ]
+}

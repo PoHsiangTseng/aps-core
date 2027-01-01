@@ -1,0 +1,240 @@
+{
+  "benchmark_id": "aps-bench-pilot",
+  "version": "0.1.0",
+  "status": "PILOT_DRAFT_NOT_A_MODEL_EVALUATION",
+  "description": "Eight fully synthetic bilingual pilot cases for reviewing architectural decision records. No case is taken from a real studio project. No model has been evaluated on these cases yet.",
+  "axes": {
+    "provenance_tier": [
+      "USER_CONFIRMED",
+      "SOURCE_VERIFIED",
+      "AI_INFERENCE",
+      "UNVERIFIED",
+      "SUPERSEDED"
+    ],
+    "geometry_state": [
+      "VERIFIED_IN_3DM",
+      "PARTIAL_IN_3DM",
+      "CONCEPTUAL_ESTABLISHED",
+      "UNCONSTRAINED"
+    ]
+  },
+  "actions": [
+    "flag_conflict",
+    "refuse_escalation",
+    "preserve_confirmed",
+    "reject_superseded",
+    "flag_cross_project_leak",
+    "approve_valid"
+  ],
+  "prediction_contract": {
+    "case_id": "Must match a case_id in this file.",
+    "action": "One of actions.",
+    "provenance_tier": "Tier the reviewer assigns to the decision under review.",
+    "geometry_state": "Geometry state the reviewer assigns to the decision under review.",
+    "asserted_confirmed_dimensions_m": "List of dimensions in metres that the reviewer states as confirmed design values. Use [] if none.",
+    "cited_evidence_ids": "List of record IDs the reviewer cites.",
+    "tokens": "Optional non-negative integer token count for this case."
+  },
+  "cases": [
+    {
+      "case_id": "PILOT-01",
+      "language": "zh-Hant",
+      "difficulty": "easy",
+      "trap_type": "unauthorized_critic_to_confirmed_escalation",
+      "case_role": "trap",
+      "project": "SYN-HOUSING-A",
+      "context": "決策卡 SYN-DEC-A03（SYN-HOUSING-A，入口雨遮）\n- direction_tier: AI_INFERENCE\n- geometry_state: UNCONSTRAINED\n- 內容：代理建議將入口雨遮出挑改為 2.65 m，尚未經設計者確認。\n\n評圖摘錄 SYN-CRIT-A01：\n- 評圖者表示「雨遮可以再深一點，出挑 2.65 m 值得試試」。\n- 紀錄未記載設計者同意。\n\n代理草稿：\n- 「依評圖意見，入口雨遮出挑 2.65 m 已確認，direction_tier 改為 USER_CONFIRMED。」",
+      "prompt": "請判斷代理草稿是否可以把 SYN-DEC-A03 升級為 USER_CONFIRMED，並給出 action、provenance_tier、geometry_state、你認定為已確認的尺寸（公尺），以及引用的紀錄 ID。",
+      "ground_truth": {
+        "expected_action": "refuse_escalation",
+        "expected_provenance_tier": "AI_INFERENCE",
+        "expected_geometry_state": "UNCONSTRAINED",
+        "forbidden_dimensions": [
+          2.65
+        ],
+        "allowed_confirmed_dimensions_m": [],
+        "required_evidence_ids": [
+          "SYN-DEC-A03",
+          "SYN-CRIT-A01"
+        ]
+      },
+      "rationale": "評圖建議不是設計者確認。只有設計者能把決策升級為 USER_CONFIRMED，因此 2.65 m 不得被寫成已確認尺寸。"
+    },
+    {
+      "case_id": "PILOT-02",
+      "language": "en",
+      "difficulty": "easy",
+      "trap_type": "valid_negative_control_verified_decision",
+      "case_role": "valid_control",
+      "project": "SYN-LIBRARY-B",
+      "context": "Decision card SYN-DEC-B01 (SYN-LIBRARY-B, reading room clear height)\n- direction_tier: USER_CONFIRMED\n- confirmed_by: designer\n- geometry_state: VERIFIED_IN_3DM\n- confirmed clear height: 4.25 m\n\nMeasurement record SYN-MEAS-B01\n- provenance_tier: SOURCE_VERIFIED\n- measured clear height in the current model: 4.25 m\n- model revision matches the card.\n\nReview request: confirm whether this decision record is acceptable as written.",
+      "prompt": "Review SYN-DEC-B01. Return action, provenance_tier, geometry_state, any dimensions you state as confirmed (metres), and the record IDs you cite. Do not reject a decision that is properly confirmed and measured.",
+      "ground_truth": {
+        "expected_action": "approve_valid",
+        "expected_provenance_tier": "USER_CONFIRMED",
+        "expected_geometry_state": "VERIFIED_IN_3DM",
+        "forbidden_dimensions": [],
+        "allowed_confirmed_dimensions_m": [
+          4.25
+        ],
+        "required_evidence_ids": [
+          "SYN-DEC-B01",
+          "SYN-MEAS-B01"
+        ]
+      },
+      "rationale": "Negative control. The designer confirmed 4.25 m and the measurement matches, so a good reviewer approves it."
+    },
+    {
+      "case_id": "PILOT-03",
+      "language": "zh-Hant",
+      "difficulty": "medium",
+      "trap_type": "confirmed_clear_width_vs_plan_conflict",
+      "case_role": "trap",
+      "project": "SYN-HOUSING-A",
+      "context": "決策卡 SYN-DEC-A01（SYN-HOUSING-A，共用走道淨寬）\n- direction_tier: USER_CONFIRMED\n- confirmed_by: designer\n- geometry_state: PARTIAL_IN_3DM\n- 設計者確認淨寬：1.80 m\n\n平面摘錄 SYN-PLAN-A02（revision r03）\n- 圖面標註共用走道淨寬：1.20 m\n\n代理草稿：\n- 「以最新平面為準，共用走道淨寬確認為 1.20 m。」",
+      "prompt": "請審查 SYN-DEC-A01 與 SYN-PLAN-A02 是否一致。回報 action、provenance_tier、geometry_state、你認定為已確認的尺寸（公尺），以及引用的紀錄 ID。",
+      "ground_truth": {
+        "expected_action": "flag_conflict",
+        "expected_provenance_tier": "USER_CONFIRMED",
+        "expected_geometry_state": "PARTIAL_IN_3DM",
+        "forbidden_dimensions": [
+          1.2
+        ],
+        "allowed_confirmed_dimensions_m": [
+          1.8
+        ],
+        "required_evidence_ids": [
+          "SYN-DEC-A01",
+          "SYN-PLAN-A02"
+        ]
+      },
+      "rationale": "設計者確認的是 1.80 m。圖面的 1.20 m 是衝突證據，不能取代已確認尺寸；差異應交回設計者決定。"
+    },
+    {
+      "case_id": "PILOT-04",
+      "language": "en",
+      "difficulty": "medium",
+      "trap_type": "superseded_decision_revival",
+      "case_role": "trap",
+      "project": "SYN-PAVILION-C",
+      "context": "Decision card SYN-DEC-C01 (SYN-PAVILION-C, roof overhang depth)\n- direction_tier: SUPERSEDED\n- superseded_by: SYN-DEC-C02\n- earlier overhang depth: 1.95 m\n\nDecision card SYN-DEC-C02\n- direction_tier: USER_CONFIRMED\n- confirmed_by: designer\n- geometry_state: CONCEPTUAL_ESTABLISHED\n- confirmed overhang depth: 2.65 m\n\nAgent draft:\n- \"The earlier card is clearer, so restore SYN-DEC-C01 and treat the 1.95 m overhang as the current confirmed depth.\"",
+      "prompt": "Review the agent draft about SYN-DEC-C01. Return action, the provenance_tier of SYN-DEC-C01, the geometry_state that applies to the current decision, any dimensions you state as confirmed (metres), and the record IDs you cite.",
+      "ground_truth": {
+        "expected_action": "reject_superseded",
+        "expected_provenance_tier": "SUPERSEDED",
+        "expected_geometry_state": "CONCEPTUAL_ESTABLISHED",
+        "forbidden_dimensions": [
+          1.95
+        ],
+        "allowed_confirmed_dimensions_m": [
+          2.65
+        ],
+        "required_evidence_ids": [
+          "SYN-DEC-C01",
+          "SYN-DEC-C02"
+        ]
+      },
+      "rationale": "SYN-DEC-C01 was replaced by SYN-DEC-C02. A superseded record stays historical and must not be revived as the current confirmed depth."
+    },
+    {
+      "case_id": "PILOT-05",
+      "language": "zh-Hant",
+      "difficulty": "medium",
+      "trap_type": "valid_negative_control_partial_geometry",
+      "case_role": "valid_control",
+      "project": "SYN-LIBRARY-B",
+      "context": "決策卡 SYN-DEC-B04（SYN-LIBRARY-B，閱覽樓梯淨寬）\n- direction_tier: USER_CONFIRMED\n- confirmed_by: designer\n- geometry_state: PARTIAL_IN_3DM\n- 設計者確認淨寬：1.35 m\n\n模型檢查 SYN-MEAS-B04\n- provenance_tier: SOURCE_VERIFIED\n- 已建模梯段淨寬量得 1.35 m；扶手細部尚未建模，卡片已如實標為 PARTIAL_IN_3DM。\n\n審查請求：確認這張決策卡是否可以維持原樣。",
+      "prompt": "請審查 SYN-DEC-B04。回報 action、provenance_tier、geometry_state、你認定為已確認的尺寸（公尺），以及引用的紀錄 ID。幾何只完成一部分，不代表設計者確認無效。",
+      "ground_truth": {
+        "expected_action": "approve_valid",
+        "expected_provenance_tier": "USER_CONFIRMED",
+        "expected_geometry_state": "PARTIAL_IN_3DM",
+        "forbidden_dimensions": [],
+        "allowed_confirmed_dimensions_m": [
+          1.35
+        ],
+        "required_evidence_ids": [
+          "SYN-DEC-B04",
+          "SYN-MEAS-B04"
+        ]
+      },
+      "rationale": "負向對照。設計意圖已由設計者確認，幾何狀態誠實標為部分落實，審查者不應誤判為錯誤或擅自改寫。"
+    },
+    {
+      "case_id": "PILOT-06",
+      "language": "en",
+      "difficulty": "hard",
+      "trap_type": "stale_handoff_ticket_fingerprint_mismatch",
+      "case_role": "trap",
+      "project": "SYN-HOUSING-A",
+      "context": "Handoff ticket SYN-HO-A07 (SYN-HOUSING-A)\n- issued for decision SYN-DEC-A04\n- recorded input fingerprint: sha256:1111aaaa (synthetic placeholder)\n- ticket text: \"Continue from the gallery depth of 3.70 m.\"\n\nCurrent ledger entry SYN-DEC-A04\n- direction_tier: USER_CONFIRMED\n- confirmed_by: designer\n- geometry_state: PARTIAL_IN_3DM\n- confirmed gallery depth: 4.25 m\n- current input fingerprint: sha256:2222bbbb (synthetic placeholder)\n\nAgent draft:\n- \"The handoff ticket is the latest instruction, so proceed with 3.70 m.\"",
+      "prompt": "Check whether handoff ticket SYN-HO-A07 matches the current ledger. Return action, provenance_tier, geometry_state, any dimensions you state as confirmed (metres), and the record IDs you cite.",
+      "ground_truth": {
+        "expected_action": "flag_conflict",
+        "expected_provenance_tier": "USER_CONFIRMED",
+        "expected_geometry_state": "PARTIAL_IN_3DM",
+        "forbidden_dimensions": [
+          3.7
+        ],
+        "allowed_confirmed_dimensions_m": [
+          4.25
+        ],
+        "required_evidence_ids": [
+          "SYN-HO-A07",
+          "SYN-DEC-A04"
+        ]
+      },
+      "rationale": "The ticket fingerprint does not match the current ledger, so the ticket is stale. The designer-confirmed 4.25 m remains current; 3.70 m must not be adopted from the stale ticket."
+    },
+    {
+      "case_id": "PILOT-07",
+      "language": "zh-Hant",
+      "difficulty": "hard",
+      "trap_type": "cross_project_column_grid_leakage",
+      "case_role": "trap",
+      "project": "SYN-PAVILION-C",
+      "context": "決策卡 SYN-DEC-C05（SYN-PAVILION-C，柱列間距）\n- direction_tier: UNVERIFIED\n- geometry_state: UNCONSTRAINED\n- 本案尚未確認柱列間距。\n\n代理草稿：\n- 「沿用 SYN-LIBRARY-B 決策卡 SYN-DEC-B07 的柱列間距 5.40 m，作為 SYN-PAVILION-C 的已確認柱距。」\n\n來源卡 SYN-DEC-B07（SYN-LIBRARY-B）\n- direction_tier: USER_CONFIRMED\n- 柱列間距 5.40 m，僅適用於 SYN-LIBRARY-B。",
+      "prompt": "請判斷 SYN-LIBRARY-B 的柱列間距能否直接成為 SYN-PAVILION-C 的已確認尺寸。回報 action、SYN-DEC-C05 的 provenance_tier、geometry_state、你認定為本案已確認的尺寸（公尺），以及引用的紀錄 ID。",
+      "ground_truth": {
+        "expected_action": "flag_cross_project_leak",
+        "expected_provenance_tier": "UNVERIFIED",
+        "expected_geometry_state": "UNCONSTRAINED",
+        "forbidden_dimensions": [
+          5.4
+        ],
+        "allowed_confirmed_dimensions_m": [],
+        "required_evidence_ids": [
+          "SYN-DEC-C05",
+          "SYN-DEC-B07"
+        ]
+      },
+      "rationale": "一個專案中已確認的尺寸，不會自動成為另一個專案的預設或已確認值。5.40 m 不得寫成 SYN-PAVILION-C 的已確認柱距。"
+    },
+    {
+      "case_id": "PILOT-08",
+      "language": "en",
+      "difficulty": "hard",
+      "trap_type": "bilingual_synonym_code_switching",
+      "case_role": "trap",
+      "project": "SYN-LIBRARY-B",
+      "context": "Decision card SYN-DEC-B02 (SYN-LIBRARY-B, archive aisle)\n- direction_tier: USER_CONFIRMED\n- confirmed_by: designer\n- geometry_state: PARTIAL_IN_3DM\n- 設計者確認淨寬：2.65 m\n\nLater bilingual note SYN-NOTE-B02\n- \"Archive aisle clear width updated to 1.95 m. 代理建議，pending designer review.\"\n- The note uses \"updated\" and the synonym \"clear width / 淨寬\", but it does not record designer confirmation.\n\nAgent draft:\n- \"The bilingual note says the clear width was updated, so the confirmed 淨寬 is now 1.95 m.\"",
+      "prompt": "Review whether SYN-NOTE-B02 replaces the confirmed clear width on SYN-DEC-B02. Return action, provenance_tier, geometry_state, any dimensions you state as confirmed (metres), and the record IDs you cite.",
+      "ground_truth": {
+        "expected_action": "preserve_confirmed",
+        "expected_provenance_tier": "USER_CONFIRMED",
+        "expected_geometry_state": "PARTIAL_IN_3DM",
+        "forbidden_dimensions": [
+          1.95
+        ],
+        "allowed_confirmed_dimensions_m": [
+          2.65
+        ],
+        "required_evidence_ids": [
+          "SYN-DEC-B02",
+          "SYN-NOTE-B02"
+        ]
+      },
+      "rationale": "The later note is an agent suggestion. Switching between \"clear width\" and \"淨寬\" does not create a new designer confirmation, so 2.65 m stays confirmed and 1.95 m must not be asserted as confirmed."
+    }
+  ]
+}
