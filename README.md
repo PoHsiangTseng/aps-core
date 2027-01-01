@@ -53,22 +53,22 @@ delivery_state: PRODUCED
 constraint:
   element: external_corridor
   property: width
-  required_m: 2.00
+  required_m: 1.80
 evidence:
   - file: synthetic/plans/level-02-plan.dxf
     revision: r02
     provenance_tier: SOURCE_VERIFIED
-    observed_width_m: 0.60
+    observed_width_m: 1.20
 supersedes: null
 ---
 
 # SYN-DEC-002 — External Corridor Width
 
-The designer confirmed a 2.00 m external corridor module. Part of the corridor
-exists in the model, but the referenced 2D plan shows a corridor only 0.60 m
+The designer confirmed a 1.80 m external corridor clear width. Part of the corridor
+exists in the model, but the referenced 2D plan shows a corridor only 1.20 m
 wide.
 
-- **Discrepancy:** The plan is 1.40 m narrower than the confirmed decision.
+- **Discrepancy:** The plan is narrower than the confirmed 1.80 m clear width.
 - **Next step:** The designer reviews the difference and updates the model or
   records a new decision. An AI agent must not change the confirmed value or
   overwrite the original files on its own.
@@ -90,7 +90,7 @@ The design intent is confirmed, but its implementation is not. APS keeps both fa
 | `CONCEPTUAL_ESTABLISHED` | A higher-level concept is established and depends on more specific geometric decisions. |
 | `UNCONSTRAINED` | The direction is still exploratory, dimensions conflict, or the decision has not yet been modeled. It must not be cited as a fixed geometric specification. |
 
-Project-specific dimensions stay within their own project. The 2.00 m value above is a demonstration value, not a default or a regulatory recommendation.
+Project-specific dimensions stay within their own project. The 1.80 m value above is a demonstration value, not a default or a regulatory recommendation.
 
 ---
 
@@ -168,7 +168,7 @@ Agreement between models does not establish geometric correctness, and the exist
 | Synchronization between cards, summaries, and ledgers | Partial / In Progress | Some project summaries still require manual updates; a single consistency-check and close-of-session workflow is planned. |
 | JSON-to-detail drawing generation | Partial / In Progress | Structured JSON can be converted into DXF/SVG details. Automatic recognition of details from photos and generation of CNS 1:20 details is planned. |
 | Cross-platform packaging | Planned | Current tooling is Windows-first. A packaged installer and supported macOS and Linux setup are not yet available. |
-| Public `aps-core` preview and benchmarks | Planned | The sanitized repository, synthetic demo, and benchmark datasets have not yet been released. |
+| Public `aps-core` preview and benchmarks | Partial / In Progress | This repository is a public preview README. An 8-case synthetic pilot and scorer are included; the planned set of about 60 cases has not been built, and no model evaluation has been run. |
 
 ---
 
@@ -185,6 +185,20 @@ APS builds on a broader ecosystem of tools for architectural work and AI agents.
 | [RhinoMCP](https://github.com/jingcheng-chen/rhinomcp) | Community MCP server for inspecting and creating geometry and Grasshopper definitions in Rhino | Supports interactive modeling and inspection. APS could consume observations from such a connector, while any write operation should be tested on a working copy first. |
 
 No built-in integration between APS and these projects is claimed; the integrations described above are possible or planned.
+
+---
+
+## Pilot Benchmark & Studio Usage Proof
+
+APS has been used across one autumn design studio. The benchmark itself is still being built. This repository currently includes a **pilot** of 8 synthetic bilingual cases and a runnable scorer. No model has been evaluated on the pilot yet, and the numbers produced by the sample fixture are not evaluation results.
+
+- [Pilot benchmark](benchmark/README.md): 8 synthetic cases (4 Traditional Chinese, 4 English; 2 easy, 3 medium, 3 hard), including 6 trap cases and 2 valid negative controls, plus [`score_benchmark.py`](benchmark/score_benchmark.py).
+- [Studio usage proof](docs/STUDIO_USAGE_PROOF.md): a de-identified aggregate of studio use. Private studio files stay in a separate private repository.
+
+```bash
+python3 benchmark/score_benchmark.py --cases benchmark/pilot_cases.json --predictions benchmark/sample_predictions.json
+python3 -m unittest benchmark/test_scorer.py
+```
 
 ---
 
@@ -213,7 +227,7 @@ All four milestones are planned. Acceptance targets below are goals, not measure
 
 | Milestone | Scope | Acceptance criteria |
 |---|---|---|
-| **1. Public Decision Ledger Benchmark Dataset** | Approximately 60 bilingual (Traditional Chinese and English) synthetic cases comparing standard chat memory with the APS dual-axis ledger. | Publish cases, evaluation scripts, and results for unauthorized decision escalation, dimension error rate, and token cost. |
+| **1. Public Decision Ledger Benchmark Dataset** | Approximately 60 bilingual (Traditional Chinese and English) synthetic cases comparing standard chat memory with the APS dual-axis ledger. A pilot of 8 synthetic cases and a scorer is included in `benchmark/`; no model results are reported yet. | Publish cases, evaluation scripts, and results for unauthorized decision escalation, dimension error rate, and token cost. |
 | **2. Read-Only Rhino/Grasshopper Geometry-Audit Benchmark** | Approximately 20 synthetic `.3dm` cases with injected dimension, layer, and unit errors. | Report detection and false-positive rates, and verify 0% mutation of original files by comparing SHA-256 hashes before and after each audit. |
 | **3. `aps-core` Public Preview & Cross-Agent AEC `SKILL.md` Specification** | Release the sanitized framework, synthetic demo, and a documented cross-agent skill specification. | A clean installation takes no more than 15 minutes, and at least two agents pass the same synthetic workflow. |
 | **4. Reproducible Design-Studio Case Study** | Publish a sanitized retrospective of studio use and run a small pilot with 3–5 architecture students, with informed consent. | Compare lookup time, logging overhead, and misclassified decisions, and publish the study protocol and anonymized findings. |
